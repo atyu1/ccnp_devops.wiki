@@ -38,3 +38,20 @@ There are also additional ways of defining variables:
 - Command line: Use the -var attribute in the command line. This flag will not save variables and they will need to be applied on every Terraform execution.
 - Environment variables: Terraform will read any environment variables beginning with TF_VAR_name and will autopopulate variables.
 
+# Data sources
+- Defined instead of resource > data
+- RO objects and just retrieve the value but does not change it and its managed by provider (not terraform)
+
+# Dependencies
+- terraform build dependencies automatically but this can overwrite it
+- use depends_on = [ items ]
+
+# Sequence of commands:
+1. Init working directory: ```terraform init```
+1. Create .tf modules and variable files
+1. Validate config: ```terraform validate```
+1. Generate and display the plan: ```terraform plan```
+1. Execute the plan: ```terraform apply```
+1. Delete the infra: ```terraform destroy```
+1. Generate visual graph: ```terrafrom graph```
+1. Show current state: ```terraform show```
